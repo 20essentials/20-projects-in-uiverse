@@ -1,0 +1,289 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'Dinosaurio Loader',
+    web: 'https://uiverse.io/20essentials/dry-mayfly-12',
+    localImage: '/assets/dinosaurio.avif',
+    id: '001'
+  },
+  {
+    title: 'Menu Tooltip Hamburger ',
+    web: 'https://uiverse.io/20essentials/grumpy-squid-37',
+    localImage: '/assets/menu.avif',
+    id: '002'
+  },
+  {
+    title: 'KeyCap Component',
+    web: 'https://uiverse.io/20essentials/purple-rattlesnake-49',
+    localImage: '/assets/keycap.avif',
+    id: '003'
+  },
+  {
+    title: 'Loader Arcoiris',
+    web: 'https://uiverse.io/20essentials/dangerous-panda-38',
+    localImage: '/assets/loader-arcoiris.avif',
+    id: '004'
+  },
+  {
+    title: 'SphiDiamond',
+    web: 'https://uiverse.io/20essentials/modern-termite-44',
+    localImage: '/assets/sphidiamond.avif',
+    id: '005'
+  },
+  {
+    title: 'Square Infinity Loader',
+    web: 'https://uiverse.io/20essentials/tough-zebra-63',
+    localImage: '/assets/squareinfinity.avif',
+    id: '006'
+  },
+  {
+    title: 'Triangle Loop',
+    web: 'https://uiverse.io/20essentials/tough-crab-47',
+    localImage: '/assets/triangleloop.avif',
+    id: '007'
+  },
+  {
+    title: 'Star Z',
+    web: 'https://uiverse.io/20essentials/spotty-dog-21',
+    localImage: '/assets/starz.avif',
+    id: '008'
+  },
+  {
+    title: 'Tron Intro',
+    web: 'https://uiverse.io/20essentials/silly-yak-46',
+    localImage: '/assets/tron-intro.avif',
+    id: '009'
+  },
+  {
+    title: '3D Cube',
+    web: 'https://uiverse.io/20essentials/average-eel-84',
+    localImage: '/assets/3d-cube.avif',
+    id: '010'
+  },
+  {
+    title: 'Unid Prism',
+    web: 'https://uiverse.io/20essentials/nice-bird-95',
+    localImage: '/assets/unid-prism.avif',
+    id: '011'
+  },
+  {
+    title: 'Itro Loop',
+    web: 'https://uiverse.io/20essentials/lazy-eel-7',
+    localImage: '/assets/itro-loop.avif',
+    id: '012'
+  },
+  {
+    title: 'Pinian',
+    web: 'https://uiverse.io/20essentials/happy-fox-37',
+    localImage: '/assets/pinian.avif',
+    id: '013'
+  },
+  {
+    title: 'Pink Panther',
+    web: 'https://uiverse.io/20essentials/smooth-cheetah-22',
+    localImage: '/assets/pink-panther.avif',
+    id: '014'
+  },
+  {
+    title: 'Fish Loader',
+    web: 'https://uiverse.io/20essentials/popular-lion-34',
+    localImage: '/assets/fish-loader.avif',
+    id: '015'
+  },
+  {
+    title: 'Octahedron',
+    web: 'https://uiverse.io/20essentials/stale-rat-76',
+    localImage: '/assets/octahedron.avif',
+    id: '016'
+  },
+  {
+    title: 'Bucle',
+    web: 'https://uiverse.io/20essentials/old-bullfrog-19',
+    localImage: '/assets/bucle.avif',
+    id: '017'
+  },
+  {
+    title: 'Pentagom Prism',
+    web: 'https://uiverse.io/20essentials/grumpy-liger-81',
+    localImage: '/assets/pengono-prism.avif',
+    id: '018'
+  },
+  {
+    title: 'Domino 3D',
+    web: 'https://uiverse.io/20essentials/wet-goat-12',
+    localImage: '/assets/domino-3d.avif',
+    id: '019'
+  },
+  {
+    title: 'Button Shipping',
+    web: 'https://uiverse.io/20essentials/helpless-wombat-100',
+    localImage: '/assets/button-shipping.avif',
+    id: '020'
+  }
+];
+---
+
+<section class='container-cards'>
+  <aside id='knobBG'>
+    <div id='knob'></div>
+  </aside>
+
+  <div id='content'>
+    <div class='first-content'>
+      {
+        arrayCards.map(({ id, localImage, title, web }, i) => (
+          <a class='box' href={web}>
+            <aside class='number'>{i + 1}</aside>
+            <img
+              draggable='false'
+              src={baseUrl(localImage)}
+              alt={title}
+              class='am-img'
+            />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .container-cards {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-content: start;
+  }
+
+  #knobBG {
+    background-image: url('/assets/knob-base.png');
+  }
+
+  #knob {
+    background-image: url('/assets/knob-point.png');
+    z-index: 1;
+    transform: translateX(-150%);
+  }
+
+  #knobBG,
+  #knob {
+    position: absolute;
+    left: 50%;
+    background-size: contain;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 15.12vmax;
+    height: 15.12vmax;
+    z-index: 50;
+  }
+
+  .box {
+    position: relative;
+    display: flex;
+
+    * {
+      pointer-events: none;
+    }
+
+    .am-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .number {
+      position: absolute;
+      left: 1vmax;
+      top: 1vmax;
+      color: #fff;
+      font-size: 1.2vmax;
+      z-index: 5;
+    }
+  }
+
+  #content .box {
+    height: 70vh;
+  }
+
+  #content {
+    width: 55%;
+    height: 70vh;
+    overflow: hidden;
+    
+    @media (width <= 1111px) and (orientation: portrait) {
+      width: 86%;
+      transform: translateY(8vmax);
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import InertiaPlugin from 'gsap/InertiaPlugin';
+  import Draggable from 'gsap/Draggable';
+  gsap.registerPlugin(Draggable, InertiaPlugin);
+  const content = document.getElementById('content') as HTMLElement;
+  const knob = document.getElementById('knob') as HTMLElement;
+
+  const sections = 20;
+  let needsRotationUpdate = false;
+  const maxScroll = content.scrollHeight - content.offsetHeight;
+
+  const dragContent = Draggable.create(content, {
+    type: 'scrollTop',
+    edgeResistance: 0.5,
+    inertia: true,
+    onDragStart: killTweens,
+    snap: endValue => {
+      const step = maxScroll / (sections - 1);
+      return Math.round(endValue / step) * step;
+    }
+  })[0];
+
+  const dragKnob = Draggable.create(knob, {
+    type: 'rotation',
+    inertia: true, // reemplaza throwProps
+    edgeResistance: 0.85,
+    bounds: { minRotation: 0, maxRotation: 360 },
+    onDragStart: killTweens,
+    onDrag: onRotateKnob,
+    onThrowUpdate: onRotateKnob,
+    snap: endValue => {
+      const step = 360 / (sections - 1);
+      return Math.round(endValue / step) * step;
+    }
+  })[0];
+
+  function onRotateKnob() {
+    dragContent.scrollProxy.top((maxScroll * dragKnob.rotation) / -360);
+    needsRotationUpdate = false;
+  }
+
+  function updateRotation() {
+    gsap.set(knob, {
+      rotation: 360 * (content.scrollTop / maxScroll)
+    });
+    needsRotationUpdate = false;
+  }
+
+  function killTweens() {
+    gsap.killTweensOf([knob, dragContent.scrollProxy]);
+  }
+
+  // Sincronizar knob cuando se hace scroll
+  content.addEventListener('scroll', () => {
+    needsRotationUpdate = true;
+  });
+
+  gsap.ticker.add(() => {
+    if (needsRotationUpdate) updateRotation();
+  });
+
+  // Evitar conflictos de momentum con scroll manual
+  content.addEventListener('wheel', killTweens);
+</script>
